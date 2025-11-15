@@ -1,15 +1,17 @@
 package com.example.reportcnd13
 
-import android.app.DatePickerDialog
-import android.widget.DatePicker
+// Importaciones ELIMINADAS (DatePicker)
+// import android.app.DatePickerDialog
+// import android.widget.DatePicker
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
+// Importación ELIMINADA
+// import androidx.compose.material.icons.Icons
+// import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,16 +21,19 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import java.util.Calendar
+// Importación ELIMINADA
+// import java.util.Calendar
 
 @Composable
 fun RegisterScreen(viewModel: RegistroViewModel = viewModel()) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
     val pointOptions = listOf(
-        "1M - Motor Free", "2M - Motor Coupled", "3R - Reducer Entry Coupled",
-        "4R - Reducer Entry Free", "5R - Reducer Middle Free", "6R - Reducer Middle Coupled",
-        "7R - Reducer Exit Free", "8R - Reducer Exit Coupled", "NA - None"
+        "Vib/soporte", "Vib/reductor", "Roce",
+        "Holgura", "Golpeteo", "Ruido/bandas",
+        "Alta/temp", "Vib/estructural",
+        "Soltura/sop", "Ruido/acop",
+        "Engranamiento", "Falta/lub", "NA - None"
     )
     var showPointDialog by remember { mutableStateOf(false) }
     var showErrorDialog by remember { mutableStateOf(false) }
@@ -38,7 +43,11 @@ fun RegisterScreen(viewModel: RegistroViewModel = viewModel()) {
 
     var lastSavedRecord by remember { mutableStateOf<String?>(null) }
 
-    val validPrefixes = listOf("PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40", "PP50", "PP90", "PP95")
+    val validPrefixes = listOf("PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40",
+
+        "PP50", "PP90", "PP95","PP20", "PR",
+
+    )
 
     val keyboardController = LocalSoftwareKeyboardController.current
 
@@ -48,34 +57,17 @@ fun RegisterScreen(viewModel: RegistroViewModel = viewModel()) {
             .padding(16.dp)
             .verticalScroll(scrollState)
     ) {
+
+        // BLOQUE DE FECHA MODIFICADO (Ya no es editable)
         Text("Fecha")
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextField(
-                value = viewModel.date,
-                onValueChange = { viewModel.date = it },
-                modifier = Modifier.weight(1f),
-                placeholder = { Text("Seleccione fecha") },
-                readOnly = true
-            )
-            Icon(
-                imageVector = Icons.Filled.DateRange,
-                contentDescription = "Seleccionar fecha",
-                modifier = Modifier
-                    .size(40.dp)
-                    .clickable {
-                        val calendar = Calendar.getInstance()
-                        DatePickerDialog(
-                            context,
-                            { _: DatePicker, year: Int, month: Int, day: Int ->
-                                viewModel.date = "$day/${month + 1}/$year"
-                            },
-                            calendar.get(Calendar.YEAR),
-                            calendar.get(Calendar.MONTH),
-                            calendar.get(Calendar.DAY_OF_MONTH)
-                        ).show()
-                    }
-            )
-        }
+        Text(
+            text = viewModel.date,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            style = MaterialTheme.typography.bodyLarge
+        )
+        // FIN DEL BLOQUE MODIFICADO
 
         Spacer(modifier = Modifier.height(8.dp))
 

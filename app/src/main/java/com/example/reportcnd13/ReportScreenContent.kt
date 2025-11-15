@@ -37,7 +37,12 @@ fun ReportScreenContent() {
     val plantOptions = listOf("PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40", "PP50", "PP90", "PP95")
     var expandedPlant by remember { mutableStateOf(false) }
 
-    val validPrefixes = listOf("PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40", "PP50", "PP90", "PP95")
+    // --- CAMBIO AQUÍ: Lista de prefijos actualizada ---
+    val validPrefixes = listOf(
+        "PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40",
+        "PP50", "PP90", "PP95", "PP20", "PR"
+    )
+    // --- FIN DEL CAMBIO ---
 
     fun performSearch() {
         if (utQuery.isNotEmpty()) {
@@ -310,7 +315,9 @@ fun ReportScreenContent() {
             AlertDialog(
                 onDismissRequest = { showUtErrorDialog = false },
                 title = { Text("Prefijo de planta inválido") },
-                text = { Text("El campo UT debe comenzar con uno de los prefijos siguientes: PFM6, PFM4, PCM1, PCM3, PP30, PP40, PP50, PP90, PP95. Por favor verifica su entrada.") },
+                // --- CAMBIO AQUÍ: Mensaje de error dinámico ---
+                text = { Text("El campo UT debe comenzar con uno de los prefijos siguientes: ${validPrefixes.joinToString(", ")}. Por favor verifica su entrada.") },
+                // --- FIN DEL CAMBIO ---
                 confirmButton = {
                     Button(onClick = { showUtErrorDialog = false }) {
                         Text("OK")
