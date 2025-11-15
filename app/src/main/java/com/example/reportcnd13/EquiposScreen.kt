@@ -71,7 +71,12 @@ fun EquiposScreen(viewModel: EquipmentViewModel = viewModel()) {
     val scrollState = rememberScrollState()
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val isSmallScreen = screenWidthDp < 500
-    val validPrefixes = listOf("PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40", "PP50", "PP90", "PP95")
+
+    val validPrefixes = listOf(
+        "PFM6", "PFM4", "PCM1", "PCM3", "PP30", "PP40",
+        "PP50", "PP90", "PP95", "PP20", "PR"
+    )
+
     val keyboardController = LocalSoftwareKeyboardController.current
     var showUtErrorDialog by remember { mutableStateOf(false) }
     var showFieldsErrorDialog by remember { mutableStateOf(false) }
@@ -422,7 +427,7 @@ fun EquiposScreen(viewModel: EquipmentViewModel = viewModel()) {
             AlertDialog(
                 onDismissRequest = { showUtErrorDialog = false },
                 title = { Text("Error") },
-                text = { Text("El campo UT debe comenzar con un prefijo válido (PFM6, PFM4, PCM1, PCM3, PP30, PP40, PP50, PP90, PP95).") },
+                text = { Text("El campo UT debe comenzar con un prefijo válido (${validPrefixes.joinToString(", ")}).") },
                 confirmButton = {
                     Button(onClick = { showUtErrorDialog = false }) {
                         Text("Aceptar")
@@ -496,7 +501,7 @@ fun EquiposScreen(viewModel: EquipmentViewModel = viewModel()) {
                                                     Log.e("EquiposScreen", "Error sharing CSV: ${e.message}")
                                                     showExportErrorDialog = true
                                                 }
-                                            } else {
+                                            } else { // <-- AQUÍ ESTABA EL ERROR
                                                 showExportErrorDialog = true
                                             }
                                             showExportSelectionDialog = false
